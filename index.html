@@ -1,0 +1,2845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MediVault — Pharmacy Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #f0f4f8;
+  --bg2: #e4ecf4;
+  --white: #ffffff;
+  --surface: #ffffff;
+  --surface2: #f7fafd;
+  --border: #d6e4f0;
+  --teal: #0d9488;
+  --teal2: #14b8a6;
+  --teal3: #ccfbf1;
+  --teal-dark: #0f766e;
+  --navy: #0f2a3f;
+  --navy2: #1e3a5f;
+  --text: #0f2a3f;
+  --text2: #4a6075;
+  --muted: #8faab8;
+  --red: #ef4444;
+  --red2: #fee2e2;
+  --amber: #f59e0b;
+  --amber2: #fef3c7;
+  --green: #10b981;
+  --green2: #d1fae5;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 24px rgba(15,42,63,0.08);
+  --shadow-lg: 0 12px 48px rgba(15,42,63,0.14);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Instrument Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px);}to{opacity:1;transform:translateX(0);}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.92);}to{opacity:1;transform:scale(1);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+@keyframes countUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes ripple{0%{transform:scale(0);opacity:0.5;}100%{transform:scale(3);opacity:0;}}
+@keyframes toast-in{from{opacity:0;transform:translateX(100%);}to{opacity:1;transform:translateX(0);}}
+@keyframes toast-out{from{opacity:1;transform:translateX(0);}to{opacity:0;transform:translateX(100%);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+.fade-in{animation:fadeIn 0.5s ease forwards;}
+.slide-in{animation:slideIn 0.4s ease forwards;}
+.scale-in{animation:scaleIn 0.35s ease forwards;}
+
+/* ===== LANDING PAGE ===== */
+#landingPage{
+  min-height:100vh;
+  background:var(--navy);
+  display:flex;
+  flex-direction:column;
+}
+.landing-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px 48px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.logo{
+  font-family:'Syne',sans-serif;
+  font-size:22px;
+  font-weight:800;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.logo-icon{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+}
+.landing-hero{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:60px 24px 40px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.landing-hero::before{
+  content:'';
+  position:absolute;
+  top:-60%;left:-30%;
+  width:100vw;height:100vw;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(13,148,136,0.18) 0%,transparent 60%);
+  pointer-events:none;
+}
+.landing-hero::after{
+  content:'';
+  position:absolute;
+  bottom:-50%;right:-20%;
+  width:80vw;height:80vw;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(20,184,166,0.1) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(13,148,136,0.18);
+  border:1px solid rgba(20,184,166,0.3);
+  border-radius:100px;
+  padding:6px 18px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--teal2);
+  margin-bottom:28px;
+  animation:fadeIn 0.6s ease;
+}
+.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(36px,6vw,72px);
+  font-weight:800;
+  color:#fff;
+  line-height:1.1;
+  margin-bottom:20px;
+  animation:fadeIn 0.7s ease 0.1s both;
+}
+.hero-title span{
+  background:linear-gradient(90deg,var(--teal2),#5eead4);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:17px;
+  color:rgba(255,255,255,0.55);
+  max-width:520px;
+  line-height:1.7;
+  margin-bottom:44px;
+  animation:fadeIn 0.7s ease 0.2s both;
+}
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  animation:fadeIn 0.7s ease 0.3s both;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  padding:14px 32px;
+  font-family:'Instrument Sans',sans-serif;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.25s;
+  box-shadow:0 4px 20px rgba(13,148,136,0.4);
+  position:relative;overflow:hidden;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(13,148,136,0.5);}
+.btn-outline{
+  background:transparent;
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:10px;
+  padding:14px 32px;
+  font-family:'Instrument Sans',sans-serif;
+  font-size:15px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all 0.25s;
+}
+.btn-outline:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.4);}
+
+/* Pricing cards */
+.pricing-section{
+  padding:60px 48px;
+  background:var(--navy);
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.pricing-section h2{
+  font-family:'Syne',sans-serif;
+  font-size:32px;
+  font-weight:700;
+  color:#fff;
+  text-align:center;
+  margin-bottom:8px;
+}
+.pricing-section p{
+  color:rgba(255,255,255,0.45);
+  text-align:center;
+  margin-bottom:40px;
+  font-size:15px;
+}
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+  max-width:900px;
+  margin:0 auto;
+}
+.plan-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius);
+  padding:28px 24px;
+  cursor:pointer;
+  transition:all 0.3s;
+  position:relative;
+  overflow:hidden;
+}
+.plan-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--teal2));
+  transform:scaleX(0);
+  transition:transform 0.3s;
+}
+.plan-card:hover::before,.plan-card.selected::before{transform:scaleX(1);}
+.plan-card:hover{background:rgba(255,255,255,0.08);border-color:rgba(20,184,166,0.4);transform:translateY(-4px);}
+.plan-card.selected{background:rgba(13,148,136,0.15);border-color:var(--teal2);}
+.plan-badge{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal2);margin-bottom:12px;}
+.plan-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:8px;}
+.plan-price{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#fff;margin-bottom:4px;}
+.plan-price span{font-size:16px;font-weight:400;color:rgba(255,255,255,0.45);}
+.plan-period{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:20px;}
+.plan-features{list-style:none;}
+.plan-features li{font-size:13px;color:rgba(255,255,255,0.6);padding:5px 0;display:flex;align-items:center;gap:8px;}
+.plan-features li::before{content:'✓';color:var(--teal2);font-weight:700;}
+.popular-badge{
+  position:absolute;top:16px;right:16px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  padding:3px 10px;border-radius:100px;
+}
+
+/* ===== AUTH FORMS ===== */
+.auth-overlay{
+  position:fixed;inset:0;
+  background:rgba(15,42,63,0.85);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  z-index:100;
+  display:none;
+}
+.auth-modal{
+  background:var(--white);
+  border-radius:20px;
+  padding:40px;
+  width:100%;
+  max-width:460px;
+  box-shadow:var(--shadow-lg);
+  animation:scaleIn 0.3s ease;
+  max-height:90vh;
+  overflow-y:auto;
+}
+.auth-modal h2{
+  font-family:'Syne',sans-serif;
+  font-size:26px;
+  font-weight:700;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+.auth-modal p{font-size:14px;color:var(--text2);margin-bottom:28px;}
+.form-group{margin-bottom:16px;}
+.form-label{
+  display:block;
+  font-size:12px;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--text2);
+  margin-bottom:6px;
+}
+.form-input{
+  width:100%;
+  background:var(--surface2);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  color:var(--text);
+  font-family:'Instrument Sans',sans-serif;
+  font-size:14px;
+  padding:11px 14px;
+  outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.form-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,0.1);}
+.form-select{
+  width:100%;
+  background:var(--surface2);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  color:var(--text);
+  font-family:'Instrument Sans',sans-serif;
+  font-size:14px;
+  padding:11px 14px;
+  outline:none;
+  cursor:pointer;
+  transition:border-color 0.2s;
+}
+.form-select:focus{border-color:var(--teal);}
+.plan-selector{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:4px;
+}
+.plan-opt{
+  border:1.5px solid var(--border);
+  border-radius:8px;
+  padding:10px 6px;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.2s;
+  font-size:12px;
+}
+.plan-opt:hover{border-color:var(--teal);}
+.plan-opt.active{border-color:var(--teal);background:var(--teal3);}
+.plan-opt .po-name{font-weight:600;color:var(--navy);font-size:13px;}
+.plan-opt .po-price{color:var(--teal);font-weight:700;font-size:12px;margin-top:2px;}
+.payment-box{
+  background:rgba(13,148,136,0.08);
+  border:1px solid rgba(13,148,136,0.18);
+  border-radius:14px;
+  padding:14px;
+  margin-top:10px;
+}
+.payment-box.dark{
+  background:rgba(255,255,255,0.06);
+  border-color:rgba(255,255,255,0.12);
+}
+.payment-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+.payment-title{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--text2);
+}
+.payment-amount{
+  font-family:'Syne',sans-serif;
+  font-size:22px;
+  font-weight:800;
+  color:var(--teal-dark);
+}
+.payment-box.dark .payment-title{color:rgba(255,255,255,0.55);}
+.payment-box.dark .payment-amount{color:#fff;}
+.payment-method-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:12px;
+}
+.payment-method-opt{
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  cursor:pointer;
+  transition:all 0.2s;
+  background:#fff;
+}
+.payment-method-opt:hover{border-color:var(--teal);}
+.payment-method-opt.active{
+  border-color:var(--teal);
+  background:var(--teal3);
+  box-shadow:0 0 0 3px rgba(13,148,136,0.08);
+}
+.payment-box.dark .payment-method-opt{
+  background:rgba(255,255,255,0.04);
+  border-color:rgba(255,255,255,0.12);
+}
+.payment-box.dark .payment-method-opt.active{
+  background:rgba(13,148,136,0.16);
+  border-color:var(--teal2);
+  box-shadow:none;
+}
+.payment-method-name{
+  font-weight:700;
+  font-size:14px;
+  color:var(--navy);
+}
+.payment-box.dark .payment-method-name{color:#fff;}
+.payment-method-number{
+  font-size:12px;
+  color:var(--text2);
+  margin-top:4px;
+}
+.payment-box.dark .payment-method-number{color:rgba(255,255,255,0.55);}
+.payment-note{
+  font-size:12px;
+  color:var(--text2);
+  line-height:1.5;
+}
+.payment-box.dark .payment-note{color:rgba(255,255,255,0.55);}
+.payment-status{
+  margin-top:16px;
+  padding:12px 14px;
+  border-radius:12px;
+  background:rgba(13,148,136,0.12);
+  color:#d9fffa;
+  font-size:13px;
+  line-height:1.55;
+}
+.btn-full{
+  width:100%;
+  background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+  color:#fff;border:none;
+  border-radius:10px;
+  padding:13px;
+  font-family:'Instrument Sans',sans-serif;
+  font-size:15px;font-weight:600;
+  cursor:pointer;
+  transition:all 0.25s;
+  margin-top:8px;
+  box-shadow:0 4px 16px rgba(13,148,136,0.3);
+}
+.btn-full:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(13,148,136,0.4);}
+.auth-switch{text-align:center;margin-top:20px;font-size:13px;color:var(--text2);}
+.auth-switch a{color:var(--teal);font-weight:600;cursor:pointer;text-decoration:none;}
+.auth-switch a:hover{text-decoration:underline;}
+.close-modal{
+  position:absolute;top:0;right:0;
+  /* handled inside modal */
+}
+.modal-close-btn{
+  background:none;border:none;font-size:20px;cursor:pointer;
+  color:var(--text2);float:right;margin-bottom:8px;
+  transition:color 0.2s;
+}
+.modal-close-btn:hover{color:var(--red);}
+
+/* ===== MAIN APP ===== */
+#appPage{display:none;min-height:100vh;background:var(--bg);}
+.app-layout{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:var(--navy);
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  left:0;top:0;bottom:0;
+  z-index:50;
+  transition:transform 0.3s;
+}
+.sidebar-logo{
+  padding:24px 20px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.sidebar-logo .logo{font-size:18px;}
+.sidebar-nav{
+  flex:1;
+  padding:16px 12px;
+  overflow-y:auto;
+}
+.nav-section{
+  font-size:10px;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);
+  padding:12px 8px 6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;
+  border-radius:9px;
+  color:rgba(255,255,255,0.6);
+  font-size:14px;font-weight:500;
+  cursor:pointer;
+  transition:all 0.2s;
+  margin-bottom:2px;
+  position:relative;
+}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:#fff;}
+.nav-item.active{background:rgba(13,148,136,0.25);color:var(--teal2);}
+.nav-item.active::before{
+  content:'';
+  position:absolute;left:0;top:50%;
+  transform:translateY(-50%);
+  width:3px;height:60%;
+  background:var(--teal2);
+  border-radius:0 3px 3px 0;
+}
+.nav-icon{font-size:17px;width:22px;text-align:center;}
+.sidebar-footer{
+  padding:16px;
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.sidebar-user{
+  display:flex;align-items:center;gap:10px;
+  padding:10px;
+  border-radius:9px;
+  cursor:pointer;
+  transition:background 0.2s;
+}
+.sidebar-user:hover{background:rgba(255,255,255,0.05);}
+.user-avatar{
+  width:34px;height:34px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;
+  flex-shrink:0;
+}
+.user-info{flex:1;overflow:hidden;}
+.user-name{font-size:13px;font-weight:600;color:#fff;truncate:true;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.user-plan{font-size:11px;color:var(--teal2);font-weight:500;}
+
+/* MAIN CONTENT */
+.main-content{
+  margin-left:240px;
+  flex:1;
+  padding:28px;
+  max-width:calc(100vw - 240px);
+}
+.page-header{
+  margin-bottom:28px;
+  animation:fadeIn 0.4s ease;
+}
+.page-title{
+  font-family:'Syne',sans-serif;
+  font-size:26px;font-weight:700;color:var(--navy);
+  margin-bottom:4px;
+}
+.page-sub{font-size:14px;color:var(--text2);}
+.page-actions{margin-top:16px;}
+
+/* CARDS */
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:16px;
+  margin-bottom:24px;
+}
+.stat-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+  transition:transform 0.2s,box-shadow 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.stat-card::after{
+  content:'';
+  position:absolute;top:0;right:0;
+  width:80px;height:80px;
+  border-radius:50%;
+  transform:translate(30%,-30%);
+  opacity:0.07;
+}
+.stat-card.teal::after{background:var(--teal);}
+.stat-card.amber::after{background:var(--amber);}
+.stat-card.red::after{background:var(--red);}
+.stat-card.green::after{background:var(--green);}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.stat-icon{font-size:24px;margin-bottom:12px;}
+.stat-value{
+  font-family:'Syne',sans-serif;
+  font-size:28px;font-weight:700;color:var(--navy);
+  margin-bottom:4px;
+  animation:countUp 0.5s ease;
+}
+.stat-label{font-size:13px;color:var(--text2);}
+.stat-change{font-size:12px;color:var(--green);font-weight:500;margin-top:4px;}
+
+/* TABLES */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead{background:var(--surface2);}
+th{
+  padding:12px 16px;
+  text-align:left;
+  font-size:11px;font-weight:700;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--text2);
+  border-bottom:1px solid var(--border);
+}
+td{
+  padding:13px 16px;
+  border-bottom:1px solid var(--border);
+  color:var(--text);
+  vertical-align:middle;
+}
+tr:last-child td{border-bottom:none;}
+tbody tr{transition:background 0.15s;}
+tbody tr:hover{background:var(--surface2);}
+
+/* BADGES */
+.badge{
+  display:inline-flex;align-items:center;
+  font-size:11px;font-weight:600;
+  padding:3px 10px;border-radius:100px;
+}
+.badge-green{background:var(--green2);color:#065f46;}
+.badge-amber{background:var(--amber2);color:#92400e;}
+.badge-red{background:var(--red2);color:#991b1b;}
+.badge-blue{background:#dbeafe;color:#1e40af;}
+.badge-teal{background:var(--teal3);color:#0f766e;}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:9px 18px;
+  border-radius:var(--radius-sm);
+  font-family:'Instrument Sans',sans-serif;
+  font-size:13px;font-weight:600;
+  cursor:pointer;
+  transition:all 0.2s;
+  border:none;
+}
+.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:#fff;box-shadow:0 3px 12px rgba(13,148,136,0.3);}
+.btn-teal:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(13,148,136,0.4);}
+.btn-ghost{background:transparent;border:1.5px solid var(--border);color:var(--text2);}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+.btn-red{background:var(--red2);color:var(--red);border:1px solid #fca5a5;}
+.btn-red:hover{background:var(--red);color:#fff;}
+.btn-sm{padding:6px 12px;font-size:12px;}
+.btn-icon{padding:8px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);cursor:pointer;transition:all 0.2s;font-size:16px;}
+.btn-icon:hover{background:var(--teal3);border-color:var(--teal);}
+
+/* SEARCH & FILTER BAR */
+.filter-bar{
+  display:flex;align-items:center;gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.search-wrap{position:relative;flex:1;min-width:200px;}
+.search-wrap input{
+  width:100%;
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:9px;
+  padding:10px 14px 10px 38px;
+  font-family:'Instrument Sans',sans-serif;
+  font-size:14px;color:var(--text);
+  outline:none;
+  transition:border-color 0.2s;
+}
+.search-wrap input:focus{border-color:var(--teal);}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--muted);}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(15,42,63,0.7);
+  backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  z-index:200;
+  display:none;
+}
+.modal{
+  background:var(--white);
+  border-radius:18px;
+  padding:32px;
+  width:100%;max-width:520px;
+  box-shadow:var(--shadow-lg);
+  animation:scaleIn 0.3s ease;
+  max-height:90vh;overflow-y:auto;
+}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;
+}
+.modal-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--navy);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* EXPIRY indicators */
+.expiry-near{color:var(--amber);font-weight:600;}
+.expiry-expired{color:var(--red);font-weight:600;}
+
+/* ===== SELL PAGE ===== */
+.sell-layout{display:grid;grid-template-columns:1fr 360px;gap:20px;}
+.medicine-search-result{
+  border:1px solid var(--border);
+  border-radius:9px;
+  overflow:hidden;
+  max-height:260px;
+  overflow-y:auto;
+}
+.med-result-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:background 0.15s;
+}
+.med-result-item:last-child{border-bottom:none;}
+.med-result-item:hover{background:var(--teal3);}
+.med-name{font-weight:600;font-size:14px;color:var(--navy);}
+.med-meta{font-size:12px;color:var(--text2);}
+.cart-table td,.cart-table th{padding:10px 12px;}
+.qty-control{
+  display:flex;align-items:center;gap:6px;
+}
+.qty-btn{
+  width:26px;height:26px;border-radius:6px;
+  background:var(--surface2);border:1px solid var(--border);
+  font-size:14px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.15s;
+}
+.qty-btn:hover{background:var(--teal3);border-color:var(--teal);}
+.cart-summary{
+  background:var(--surface2);
+  border-radius:10px;
+  padding:16px;
+  margin-top:16px;
+}
+.summary-row{
+  display:flex;justify-content:space-between;
+  font-size:14px;padding:6px 0;
+  border-bottom:1px solid var(--border);
+}
+.summary-row:last-child{border-bottom:none;font-weight:700;font-size:16px;color:var(--teal);}
+.btn-sell-confirm{
+  width:100%;
+  background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+  color:#fff;border:none;
+  border-radius:10px;padding:14px;
+  font-family:'Instrument Sans',sans-serif;
+  font-size:16px;font-weight:700;
+  cursor:pointer;
+  transition:all 0.25s;
+  margin-top:16px;
+  box-shadow:0 4px 16px rgba(13,148,136,0.3);
+}
+.btn-sell-confirm:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(13,148,136,0.4);}
+
+/* ===== RECEIPT ===== */
+.receipt-overlay{
+  position:fixed;inset:0;
+  background:rgba(15,42,63,0.8);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  z-index:300;
+  display:none;
+}
+.receipt-modal{
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.3);
+  animation:scaleIn 0.3s ease;
+  max-height:92vh;
+  display:flex;flex-direction:column;
+}
+.receipt-actions{
+  padding:16px 20px;
+  display:flex;gap:10px;justify-content:flex-end;
+  border-top:1px solid var(--border);
+}
+#receiptContent{
+  padding:0;
+  overflow-y:auto;
+}
+
+/* THERMAL RECEIPT STYLES */
+.thermal{
+  width:320px;
+  font-family:'Courier New',monospace;
+  font-size:12px;
+  background:#fff;
+  color:#000;
+  padding:16px 14px;
+  line-height:1.5;
+}
+.thermal-center{text-align:center;}
+.thermal-divider{border-top:1px dashed #000;margin:8px 0;}
+.thermal-bold{font-weight:700;}
+.thermal-large{font-size:15px;font-weight:700;}
+.thermal-row{display:flex;justify-content:space-between;}
+.thermal-item{margin:4px 0;}
+
+/* TOAST */
+.toast-container{
+  position:fixed;top:20px;right:20px;
+  z-index:999;
+  display:flex;flex-direction:column;gap:8px;
+}
+.toast{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 18px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.12);
+  font-size:13px;font-weight:500;
+  display:flex;align-items:center;gap:10px;
+  animation:toast-in 0.3s ease;
+  max-width:300px;
+}
+.toast.success{border-left:3px solid var(--green);}
+.toast.error{border-left:3px solid var(--red);}
+.toast.info{border-left:3px solid var(--teal);}
+
+/* SUBSCRIPTION STATUS */
+.sub-status-bar{
+  background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+  border-radius:var(--radius);
+  padding:16px 20px;
+  color:#fff;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;
+  animation:fadeIn 0.4s ease;
+}
+.sub-info{font-size:14px;}
+.sub-info strong{font-size:18px;font-weight:700;font-family:'Syne',sans-serif;}
+.sub-days{font-size:12px;opacity:0.75;margin-top:2px;}
+
+/* Empty state */
+.empty-state{
+  text-align:center;padding:48px 24px;
+  color:var(--muted);
+}
+.empty-state .empty-icon{font-size:48px;margin-bottom:12px;display:block;animation:floatY 3s ease-in-out infinite;}
+.empty-state h3{font-family:'Syne',sans-serif;font-size:18px;color:var(--text2);margin-bottom:6px;}
+.empty-state p{font-size:13px;}
+
+/* PROFILE */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.plan-renewal-card{
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  border-radius:var(--radius);
+  padding:28px;
+  color:#fff;
+}
+.plan-renewal-card h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:6px;}
+.plan-renewal-card p{font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:20px;}
+.renew-plan-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;}
+.renew-plan-opt{
+  border:1.5px solid rgba(255,255,255,0.15);
+  border-radius:9px;padding:12px 8px;
+  text-align:center;cursor:pointer;
+  transition:all 0.2s;
+}
+.renew-plan-opt:hover,.renew-plan-opt.active{
+  border-color:var(--teal2);
+  background:rgba(13,148,136,0.2);
+}
+.renew-plan-opt .rp-name{font-weight:600;font-size:13px;color:#fff;}
+.renew-plan-opt .rp-price{font-size:15px;font-weight:700;color:var(--teal2);margin-top:2px;}
+
+/* Expiry warning */
+.expiry-warning{
+  background:var(--amber2);
+  border:1px solid #fcd34d;
+  border-radius:9px;
+  padding:12px 16px;
+  font-size:13px;
+  color:#92400e;
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:16px;
+}
+
+.alert-banner{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  background:linear-gradient(135deg,#fff7ed,#fef3c7);
+  border:1px solid #fdba74;
+  border-radius:12px;
+  padding:16px 18px;
+  margin-bottom:20px;
+  box-shadow:0 8px 24px rgba(245,158,11,0.12);
+}
+.alert-banner.show{display:flex;animation:fadeIn 0.35s ease;}
+.alert-banner strong{color:#9a3412;}
+.alert-banner p{font-size:13px;color:#9a3412;line-height:1.6;}
+.alert-banner-actions{display:flex;gap:10px;flex-wrap:wrap;}
+
+.db-overview{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px;
+  margin-bottom:20px;
+}
+.db-stat{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+}
+.db-stat-label{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--muted);
+  margin-bottom:6px;
+  font-weight:700;
+}
+.db-stat-value{
+  font-size:18px;
+  font-weight:700;
+  color:var(--navy);
+  font-family:'Syne',sans-serif;
+}
+.db-grid{
+  display:grid;
+  grid-template-columns:1.2fr 0.8fr;
+  gap:20px;
+}
+.db-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+.db-table-card{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  background:var(--surface2);
+}
+.db-table-card h4{
+  font-size:15px;
+  font-weight:700;
+  margin-bottom:6px;
+  color:var(--navy);
+}
+.db-table-card p{
+  font-size:12px;
+  color:var(--text2);
+  line-height:1.6;
+}
+.db-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.sql-preview{
+  background:#0f172a;
+  color:#dbeafe;
+  border-radius:12px;
+  padding:16px;
+  font-size:12px;
+  line-height:1.7;
+  overflow:auto;
+  border:1px solid rgba(148,163,184,0.2);
+}
+
+.expiry-modal-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:16px;
+  max-height:320px;
+  overflow:auto;
+}
+.expiry-modal-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  background:var(--surface2);
+}
+.expiry-modal-item.expired{
+  border-color:#fca5a5;
+  background:#fef2f2;
+}
+.expiry-modal-item h4{
+  font-size:14px;
+  color:var(--navy);
+  margin-bottom:4px;
+}
+.expiry-modal-item p{
+  font-size:12px;
+  color:var(--text2);
+  line-height:1.6;
+}
+.expiry-day-tag{
+  white-space:nowrap;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+  background:var(--amber2);
+  color:#92400e;
+}
+.expiry-day-tag.expired{
+  background:var(--red2);
+  color:#b91c1c;
+}
+
+/* LOW STOCK */
+.low-stock{color:var(--amber);font-weight:600;}
+.out-stock{color:var(--red);font-weight:600;}
+
+/* ===== DASHBOARD CHART PLACEHOLDER ===== */
+.chart-placeholder{
+  background:var(--surface2);
+  border-radius:10px;
+  height:180px;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+  gap:8px;
+  color:var(--muted);
+  font-size:13px;
+}
+.chart-bars{
+  display:flex;align-items:flex-end;gap:6px;
+  height:100px;
+  padding:0 20px;
+}
+.bar{
+  flex:1;
+  border-radius:5px 5px 0 0;
+  background:linear-gradient(to top,var(--teal),var(--teal2));
+  opacity:0.85;
+  transition:height 0.5s cubic-bezier(.34,1.56,.64,1);
+  min-width:16px;
+}
+.bar-label{font-size:9px;color:var(--muted);text-align:center;margin-top:4px;}
+
+@media (max-width: 980px){
+  .db-grid,
+  .profile-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width: 768px){
+  .alert-banner{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:var(--teal);}
+
+/* Responsive */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main-content{margin-left:0;}
+  .sell-layout{grid-template-columns:1fr;}
+  .profile-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- =========== LANDING =========== -->
+<div id="landingPage">
+  <nav class="landing-nav">
+    <div class="logo">
+      <div class="logo-icon">💊</div>
+      MediVault
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-outline" onclick="openLogin()">Sign In</button>
+      <button class="btn-primary" onclick="openRegister()">Get Started</button>
+    </div>
+  </nav>
+
+  <div class="landing-hero">
+    <div class="hero-badge">🚀 SaaS Pharmacy Platform</div>
+    <h1 class="hero-title">Manage Your<br/><span>Pharmacy Smarter</span></h1>
+    <p class="hero-sub">All-in-one solution for inventory, billing, and sales. Built for modern pharmacies with smart search, thermal receipts, and real-time tracking.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openRegister()">Start Free Trial →</button>
+      <button class="btn-outline" onclick="openLogin()">Sign In</button>
+    </div>
+  </div>
+
+  <!-- FEATURES ROW -->
+  <div style="display:flex;gap:0;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);">
+    <div style="flex:1;padding:24px 32px;text-align:center;border-right:1px solid rgba(255,255,255,0.06);">
+      <div style="font-size:28px;margin-bottom:8px;">📦</div>
+      <div style="font-family:'Syne',sans-serif;color:#fff;font-weight:600;font-size:15px;">Smart Inventory</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;">Box location tracking</div>
+    </div>
+    <div style="flex:1;padding:24px 32px;text-align:center;border-right:1px solid rgba(255,255,255,0.06);">
+      <div style="font-size:28px;margin-bottom:8px;">🧾</div>
+      <div style="font-family:'Syne',sans-serif;color:#fff;font-weight:600;font-size:15px;">Thermal Receipts</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;">Auto-generated for POS</div>
+    </div>
+    <div style="flex:1;padding:24px 32px;text-align:center;border-right:1px solid rgba(255,255,255,0.06);">
+      <div style="font-size:28px;margin-bottom:8px;">🔍</div>
+      <div style="font-family:'Syne',sans-serif;color:#fff;font-weight:600;font-size:15px;">Instant Search</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;">Find any medicine fast</div>
+    </div>
+    <div style="flex:1;padding:24px 32px;text-align:center;">
+      <div style="font-size:28px;margin-bottom:8px;">📊</div>
+      <div style="font-family:'Syne',sans-serif;color:#fff;font-weight:600;font-size:15px;">Sales Analytics</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;">Full history & reports</div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="pricing-section">
+    <h2>Simple, Transparent Pricing</h2>
+    <p>Choose the plan that fits your pharmacy size</p>
+    <div class="pricing-grid">
+      <div class="plan-card" onclick="selectLandingPlan('starter')">
+        <div class="plan-badge">Starter</div>
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">৳499<span>/mo</span></div>
+        <div class="plan-period">Billed monthly</div>
+        <ul class="plan-features">
+          <li>Up to 500 medicines</li>
+          <li>Thermal receipts</li>
+          <li>Basic sales reports</li>
+          <li>1 user</li>
+        </ul>
+      </div>
+      <div class="plan-card selected" onclick="selectLandingPlan('professional')">
+        <div class="popular-badge">Popular</div>
+        <div class="plan-badge">Professional</div>
+        <div class="plan-name">Professional</div>
+        <div class="plan-price">৳999<span>/mo</span></div>
+        <div class="plan-period">Billed monthly</div>
+        <ul class="plan-features">
+          <li>Unlimited medicines</li>
+          <li>Advanced analytics</li>
+          <li>Priority support</li>
+          <li>3 users</li>
+          <li>Export reports</li>
+        </ul>
+      </div>
+      <div class="plan-card" onclick="selectLandingPlan('enterprise')">
+        <div class="plan-badge">Enterprise</div>
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">৳1999<span>/mo</span></div>
+        <div class="plan-period">Billed monthly</div>
+        <ul class="plan-features">
+          <li>Multi-branch support</li>
+          <li>Custom reports</li>
+          <li>Dedicated support</li>
+          <li>Unlimited users</li>
+          <li>API access</li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:28px;">
+      <button class="btn-primary" onclick="openRegister()">Start Free 7-Day Trial →</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========== LOGIN MODAL =========== -->
+<div class="auth-overlay" id="loginOverlay">
+  <div class="auth-modal">
+    <button class="modal-close-btn" onclick="closeAuth()">✕</button>
+    <h2>Welcome back 👋</h2>
+    <p>Sign in to your MediVault account</p>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-input" id="loginEmail" placeholder="you@pharmacy.com"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-input" id="loginPassword" placeholder="••••••••"/>
+    </div>
+    <button class="btn-full" onclick="doLogin()">Sign In →</button>
+    <div class="auth-switch">Don't have an account? <a onclick="switchToRegister()">Register here</a></div>
+  </div>
+</div>
+
+<!-- =========== REGISTER MODAL =========== -->
+<div class="auth-overlay" id="registerOverlay">
+  <div class="auth-modal">
+    <button class="modal-close-btn" onclick="closeAuth()">✕</button>
+    <h2>Create your account 🏪</h2>
+    <p>Set up your pharmacy on MediVault</p>
+    <div class="form-group">
+      <label class="form-label">Pharmacy / Shop Name</label>
+      <input type="text" class="form-input" id="regShop" placeholder="e.g. Al-Shifa Pharmacy"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Owner Name</label>
+      <input type="text" class="form-input" id="regName" placeholder="Your full name"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-input" id="regEmail" placeholder="you@pharmacy.com"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input type="text" class="form-input" id="regPhone" placeholder="+880 1X XX XX XX XX"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-input" id="regPassword" placeholder="Min 6 characters"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Choose Subscription Plan</label>
+      <div class="plan-selector">
+        <div class="plan-opt active" id="po-starter" onclick="selectPlan('starter')">
+          <div class="po-name">Starter</div>
+          <div class="po-price">৳499/mo</div>
+        </div>
+        <div class="plan-opt" id="po-professional" onclick="selectPlan('professional')">
+          <div class="po-name">Professional</div>
+          <div class="po-price">৳999/mo</div>
+        </div>
+        <div class="plan-opt" id="po-enterprise" onclick="selectPlan('enterprise')">
+          <div class="po-name">Enterprise</div>
+          <div class="po-price">৳1999/mo</div>
+        </div>
+      </div>
+    </div>
+    <div class="payment-box">
+      <div class="payment-head">
+        <div class="payment-title">Subscription Payment</div>
+        <div class="payment-amount" id="registerPlanAmount">৳499</div>
+      </div>
+      <div class="payment-method-grid">
+        <div class="payment-method-opt active" id="reg-method-bkash" onclick="selectRegisterPaymentMethod('bkash')">
+          <div class="payment-method-name">bKash</div>
+          <div class="payment-method-number">Send money to 01711-223344</div>
+        </div>
+        <div class="payment-method-opt" id="reg-method-nagad" onclick="selectRegisterPaymentMethod('nagad')">
+          <div class="payment-method-name">Nagad</div>
+          <div class="payment-method-number">Send money to 01811-223344</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Sender Number</label>
+        <input type="text" class="form-input" id="regSenderNumber" placeholder="e.g. 01XXXXXXXXX"/>
+      </div>
+      <div class="form-group" style="margin-bottom:10px;">
+        <label class="form-label">Transaction ID</label>
+        <input type="text" class="form-input" id="regTransactionId" placeholder="Enter mobile banking transaction ID"/>
+      </div>
+      <div class="payment-note">After sending the plan amount, enter the sender number and transaction ID. Your payment will be saved as pending verification.</div>
+    </div>
+    <button class="btn-full" onclick="doRegister()">Create Account & Submit Payment →</button>
+    <div class="auth-switch">Already have an account? <a onclick="switchToLogin()">Sign in</a></div>
+  </div>
+</div>
+
+<!-- =========== APP =========== -->
+<div id="appPage">
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo"><div class="logo-icon">💊</div> MediVault</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <div class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </div>
+        <div class="nav-section">Inventory</div>
+        <div class="nav-item" onclick="showPage('medicines')" id="nav-medicines">
+          <span class="nav-icon">💊</span> Medicines
+        </div>
+        <div class="nav-item" onclick="showPage('find')" id="nav-find">
+          <span class="nav-icon">🔍</span> Find Medicine
+        </div>
+        <div class="nav-section">Sales</div>
+        <div class="nav-item" onclick="showPage('sell')" id="nav-sell">
+          <span class="nav-icon">🛒</span> Sell Medicine
+        </div>
+        <div class="nav-item" onclick="showPage('sales')" id="nav-sales">
+          <span class="nav-icon">📋</span> Sales History
+        </div>
+        <div class="nav-section admin-only">System</div>
+        <div class="nav-item admin-only" onclick="showPage('database')" id="nav-database">
+          <span class="nav-icon">DB</span> Database Setup
+        </div>
+        <div class="nav-section admin-only" id="nav-admin-section" style="display:none;">Admin</div>
+        <div class="nav-item admin-only" onclick="showPage('admin')" id="nav-admin" style="display:none;">
+          <span class="nav-icon">🛡️</span> Pharmacy Review
+        </div>
+        <div class="nav-section">Account</div>
+        <div class="nav-item" onclick="showPage('profile')" id="nav-profile">
+          <span class="nav-icon">👤</span> Profile & Subscription
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user" onclick="showPage('profile')">
+          <div class="user-avatar" id="sidebarAvatar">A</div>
+          <div class="user-info">
+            <div class="user-name" id="sidebarName">Loading...</div>
+            <div class="user-plan" id="sidebarPlan">Starter Plan</div>
+          </div>
+        </div>
+        <button style="width:100%;margin-top:10px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#f87171;border-radius:8px;padding:8px;font-family:'Instrument Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='rgba(239,68,68,0.2)'" onmouseout="this.style.background='rgba(239,68,68,0.1)'" onclick="doLogout()">
+          🚪 Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+
+      <!-- DASHBOARD -->
+      <div id="page-dashboard" class="page-section">
+        <div class="page-header">
+          <div class="page-title" id="dashWelcome">Good morning 👋</div>
+          <div class="page-sub">Here's what's happening at your pharmacy today</div>
+        </div>
+        <div class="alert-banner" id="expiryAlertBanner">
+          <div>
+            <strong id="expiryAlertBannerTitle">Expiry alert</strong>
+            <p id="expiryAlertBannerText">Medicines close to expiry will appear here.</p>
+          </div>
+          <div class="alert-banner-actions">
+            <button class="btn btn-ghost btn-sm" onclick="showPage('medicines');document.getElementById('medFilter').value='expiring';renderMedicines();">View Medicines</button>
+            <button class="btn btn-teal btn-sm" onclick="showExpiryAlertModal(true)">Open Alert List</button>
+          </div>
+        </div>
+        <div class="sub-status-bar" id="subStatusBar">
+          <div class="sub-info">
+            <strong id="subPlanName">Professional Plan</strong>
+            <div class="sub-days" id="subDaysLeft">Loading...</div>
+          </div>
+          <button style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;" onclick="showPage('profile')">Renew Plan →</button>
+        </div>
+        <div class="stat-grid" id="dashStats"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div class="card">
+            <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:600;margin-bottom:16px;">Sales (Last 7 Days)</div>
+            <div id="salesChart" style="padding:0;"></div>
+          </div>
+          <div class="card">
+            <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:600;margin-bottom:16px;">⚠️ Alerts</div>
+            <div id="dashAlerts"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:20px;">
+          <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:600;margin-bottom:16px;">Recent Sales</div>
+          <div id="dashRecentSales"></div>
+        </div>
+      </div>
+
+      <!-- MEDICINES PAGE -->
+      <div id="page-medicines" class="page-section" style="display:none;">
+        <div class="page-header">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div class="page-title">Medicine Inventory</div>
+              <div class="page-sub">Manage all your medicines, stock, and locations</div>
+            </div>
+            <button class="btn btn-teal" onclick="openAddMedicine()">➕ Add Medicine</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" placeholder="Search medicines..." id="medSearch" oninput="renderMedicines()"/>
+            </div>
+            <select class="form-select" style="width:auto;" id="medFilter" onchange="renderMedicines()">
+              <option value="all">All Status</option>
+              <option value="ok">In Stock</option>
+              <option value="low">Low Stock</option>
+              <option value="expired">Expired</option>
+              <option value="expiring">Expiring Soon</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Medicine Name</th>
+                  <th>Price</th>
+                  <th>Expiry Date</th>
+                  <th>Quantity</th>
+                  <th>Box No.</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="medTableBody"></tbody>
+            </table>
+          </div>
+          <div id="medEmpty" class="empty-state" style="display:none;">
+            <span class="empty-icon">💊</span>
+            <h3>No medicines found</h3>
+            <p>Add your first medicine to get started</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIND MEDICINE PAGE -->
+      <div id="page-find" class="page-section" style="display:none;">
+        <div class="page-header">
+          <div class="page-title">Find Medicine</div>
+          <div class="page-sub">Quickly locate any medicine and its storage location</div>
+        </div>
+        <div class="card" style="margin-bottom:20px;">
+          <div style="font-size:14px;color:var(--text2);margin-bottom:12px;font-weight:500;">Search by name, box number, or any keyword</div>
+          <div class="search-wrap" style="max-width:500px;">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Type medicine name or box number..." id="findSearch" oninput="renderFind()" style="font-size:15px;padding:13px 14px 13px 42px;"/>
+          </div>
+        </div>
+        <div id="findResults"></div>
+      </div>
+
+      <!-- SELL PAGE -->
+      <div id="page-sell" class="page-section" style="display:none;">
+        <div class="page-header">
+          <div class="page-title">Sell Medicine</div>
+          <div class="page-sub">Add items to cart and generate a receipt</div>
+        </div>
+        <div class="sell-layout">
+          <div>
+            <div class="card" style="margin-bottom:16px;">
+              <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:600;margin-bottom:14px;">Search & Add Medicine</div>
+              <div class="search-wrap" style="margin-bottom:12px;">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search medicine to add..." id="sellSearch" oninput="renderSellSearch()"/>
+              </div>
+              <div id="sellSearchResults"></div>
+            </div>
+            <div class="card">
+              <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:600;margin-bottom:14px;">Cart</div>
+              <div class="table-wrap">
+                <table class="cart-table">
+                  <thead>
+                    <tr><th>Medicine</th><th>Unit Price</th><th>Qty</th><th>Total</th><th></th></tr>
+                  </thead>
+                  <tbody id="cartBody"></tbody>
+                </table>
+              </div>
+              <div id="cartEmpty" class="empty-state" style="padding:24px;display:none;">
+                <span class="empty-icon" style="font-size:32px;animation:none;">🛒</span>
+                <h3 style="font-size:15px;">Cart is empty</h3>
+                <p>Search and add medicines above</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="position:sticky;top:20px;">
+              <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:600;margin-bottom:16px;">Order Summary</div>
+              <div class="form-group">
+                <label class="form-label">Customer Name (optional)</label>
+                <input type="text" class="form-input" id="customerName" placeholder="Walk-in Customer"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Customer Phone (optional)</label>
+                <input type="text" class="form-input" id="customerPhone" placeholder="+880..."/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Doctor Name (optional)</label>
+                <input type="text" class="form-input" id="doctorName" placeholder="Dr. Name"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Discount (%)</label>
+                <input type="number" class="form-input" id="discountPct" placeholder="0" min="0" max="100" oninput="updateSummary()" value="0"/>
+              </div>
+              <div class="cart-summary" id="cartSummary">
+                <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">৳0.00</span></div>
+                <div class="summary-row"><span>Discount</span><span id="sumDiscount">৳0.00</span></div>
+                <div class="summary-row"><span style="color:var(--teal);font-weight:700;">Total</span><span id="sumTotal">৳0.00</span></div>
+              </div>
+              <button class="btn-sell-confirm" onclick="confirmSale()">🧾 Confirm & Print Receipt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SALES HISTORY -->
+      <div id="page-sales" class="page-section" style="display:none;">
+        <div class="page-header">
+          <div class="page-title">Sales History</div>
+          <div class="page-sub">All your sales transactions with filters</div>
+        </div>
+        <div class="card">
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" placeholder="Search by customer, medicine..." id="salesSearch" oninput="renderSales()"/>
+            </div>
+            <input type="date" class="form-input" id="salesDateFrom" style="width:auto;" onchange="renderSales()"/>
+            <input type="date" class="form-input" id="salesDateTo" style="width:auto;" onchange="renderSales()"/>
+            <select class="form-select" style="width:auto;" id="salesSort" onchange="renderSales()">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="highest">Highest Amount</option>
+              <option value="lowest">Lowest Amount</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Date & Time</th><th>Customer</th><th>Items</th><th>Total</th><th>Discount</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="salesTableBody"></tbody>
+            </table>
+          </div>
+          <div id="salesEmpty" class="empty-state" style="display:none;">
+            <span class="empty-icon">📋</span>
+            <h3>No sales found</h3>
+            <p>Sales will appear here after your first transaction</p>
+          </div>
+          <div id="salesTotalsBar" style="padding:14px 16px;background:var(--surface2);border-radius:0 0 10px 10px;display:flex;gap:24px;font-size:13px;border-top:1px solid var(--border);display:none;">
+            <span>Total Sales: <strong id="totalSalesCount">0</strong></span>
+            <span>Total Revenue: <strong id="totalSalesRevenue">৳0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DATABASE PAGE -->
+      <div id="page-database" class="page-section" style="display:none;">
+        <div class="page-header">
+          <div class="page-title">MySQL Database Setup</div>
+          <div class="page-sub">Database structure, tables, and the expiry alert rule for this pharmacy system</div>
+        </div>
+        <div class="db-overview">
+          <div class="db-stat">
+            <div class="db-stat-label">Database Name</div>
+            <div class="db-stat-value">pharmacy_saas</div>
+          </div>
+          <div class="db-stat">
+            <div class="db-stat-label">Engine</div>
+            <div class="db-stat-value">MySQL 8+</div>
+          </div>
+          <div class="db-stat">
+            <div class="db-stat-label">Core Tables</div>
+            <div class="db-stat-value">14 tables</div>
+          </div>
+          <div class="db-stat">
+            <div class="db-stat-label">Expiry Rule</div>
+            <div class="db-stat-value">Under 30 days</div>
+          </div>
+        </div>
+        <div class="db-grid">
+          <div class="card">
+            <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:16px;">Included Tables</div>
+            <div class="db-list">
+              <div class="db-table-card"><h4>pharmacies</h4><p>Stores pharmacy profile, address, plan, and subscription dates.</p></div>
+              <div class="db-table-card"><h4>users</h4><p>Owner, admin, pharmacist, and cashier accounts with roles.</p></div>
+              <div class="db-table-card"><h4>suppliers</h4><p>Supplier companies, contacts, and phone numbers.</p></div>
+              <div class="db-table-card"><h4>categories</h4><p>Medicine categories such as antibiotic, syrup, and diabetic.</p></div>
+              <div class="db-table-card"><h4>medicines</h4><p>Main inventory data with SKU, price, quantity, box number, and expiry.</p></div>
+              <div class="db-table-card"><h4>medicine_batches</h4><p>Batch tracking for purchase price, received quantity, and batch expiry.</p></div>
+              <div class="db-table-card"><h4>customers</h4><p>Customer name, phone, gender, and address for invoices.</p></div>
+              <div class="db-table-card"><h4>prescriptions</h4><p>Doctor name, prescription code, patient, and uploaded image path.</p></div>
+              <div class="db-table-card"><h4>sales</h4><p>Invoice header with totals, discount, customer, and cashier reference.</p></div>
+              <div class="db-table-card"><h4>sale_items</h4><p>Each sold medicine row linked with invoice and medicine.</p></div>
+              <div class="db-table-card"><h4>payments</h4><p>Cash, card, due, and mobile banking payment records.</p></div>
+              <div class="db-table-card"><h4>stock_adjustments</h4><p>Damage, return, correction, and manual stock update history.</p></div>
+              <div class="db-table-card"><h4>expiry_alerts</h4><p>Generated alerts when expiry date is within 30 days or already passed.</p></div>
+              <div class="db-table-card"><h4>activity_logs</h4><p>Audit trail for important system actions.</p></div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:10px;">SQL File</div>
+              <div style="font-size:13px;color:var(--text2);line-height:1.7;">The full MySQL schema is saved in the same folder as this page as <strong>pharmacy_saas_mysql.sql</strong>.</div>
+              <div class="db-actions">
+                <a class="btn btn-teal btn-sm" href="pharmacy_saas_mysql.sql" download>Download SQL</a>
+                <button class="btn btn-ghost btn-sm" onclick="copyDbImportCommand()">Copy Import Command</button>
+              </div>
+            </div>
+            <div class="card" style="margin-top:16px;">
+              <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:10px;">Expiry Alert Query</div>
+              <div class="sql-preview" id="sqlPreview">SELECT id, name, expiry_date, current_stock
+FROM medicines
+WHERE expiry_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY)
+ORDER BY expiry_date ASC;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN PAGE -->
+      <div id="page-admin" class="page-section" style="display:none;">
+        <div class="page-header">
+          <div class="page-title">Pharmacy Review</div>
+          <div class="page-sub">Admin-only list for checking payment status and controlling active or inactive access</div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;">All Pharmacies</div>
+              <div style="font-size:13px;color:var(--text2);margin-top:4px;">Review submitted payments, verify them, and activate or deactivate accounts.</div>
+            </div>
+            <button class="btn btn-teal btn-sm" onclick="refreshAdminPharmacies(true)">Refresh List</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pharmacy</th>
+                  <th>Plan</th>
+                  <th>Payment</th>
+                  <th>Payment Status</th>
+                  <th>Account Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminPharmacyTableBody"></tbody>
+            </table>
+          </div>
+          <div id="adminPharmacyEmpty" class="empty-state" style="display:none;">
+            <span class="empty-icon">🛡️</span>
+            <h3>No pharmacies found</h3>
+            <p>Registered pharmacies will appear here for admin review.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE PAGE -->
+      <div id="page-profile" class="page-section" style="display:none;">
+        <div class="page-header">
+          <div class="page-title">Profile & Subscription</div>
+          <div class="page-sub">Manage your account and subscription plan</div>
+        </div>
+        <div class="profile-grid">
+          <div>
+            <div class="card">
+              <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:20px;">Shop Information</div>
+              <div class="form-group">
+                <label class="form-label">Pharmacy / Shop Name</label>
+                <input type="text" class="form-input" id="profShop"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Owner Name</label>
+                <input type="text" class="form-input" id="profName"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" id="profEmail"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="text" class="form-input" id="profPhone"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Shop Address</label>
+                <input type="text" class="form-input" id="profAddress" placeholder="Shop address for receipts"/>
+              </div>
+              <button class="btn btn-teal" onclick="saveProfile()">💾 Save Changes</button>
+            </div>
+          </div>
+          <div>
+            <div class="plan-renewal-card">
+              <h3>Subscription Plan</h3>
+              <p>Current plan and renewal options</p>
+              <div id="currentPlanBadge" style="margin-bottom:16px;"></div>
+              <div id="subExpiry" style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;"></div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Select New Plan</div>
+              <div class="renew-plan-grid">
+                <div class="renew-plan-opt" id="rp-starter" onclick="selectRenewPlan('starter')">
+                  <div class="rp-name">Starter</div><div class="rp-price">৳499/mo</div>
+                </div>
+                <div class="renew-plan-opt active" id="rp-professional" onclick="selectRenewPlan('professional')">
+                  <div class="rp-name">Pro</div><div class="rp-price">৳999/mo</div>
+                </div>
+                <div class="renew-plan-opt" id="rp-enterprise" onclick="selectRenewPlan('enterprise')">
+                  <div class="rp-name">Enterprise</div><div class="rp-price">৳1999/mo</div>
+                </div>
+              </div>
+              <div class="payment-box dark">
+                <div class="payment-head">
+                  <div class="payment-title">Renewal Payment</div>
+                  <div class="payment-amount" id="renewPlanAmount">৳999</div>
+                </div>
+                <div class="payment-method-grid">
+                  <div class="payment-method-opt active" id="renew-method-bkash" onclick="selectRenewPaymentMethod('bkash')">
+                    <div class="payment-method-name">bKash</div>
+                    <div class="payment-method-number">Merchant: 01711-223344</div>
+                  </div>
+                  <div class="payment-method-opt" id="renew-method-nagad" onclick="selectRenewPaymentMethod('nagad')">
+                    <div class="payment-method-name">Nagad</div>
+                    <div class="payment-method-number">Merchant: 01811-223344</div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="color:rgba(255,255,255,0.55);">Sender Number</label>
+                  <input type="text" class="form-input" id="renewSenderNumber" placeholder="01XXXXXXXXX"/>
+                </div>
+                <div class="form-group" style="margin-bottom:10px;">
+                  <label class="form-label" style="color:rgba(255,255,255,0.55);">Transaction ID</label>
+                  <input type="text" class="form-input" id="renewTransactionId" placeholder="Enter transaction ID"/>
+                </div>
+                <div class="payment-note">Submit your payment details after sending the renewal amount through bKash or Nagad.</div>
+              </div>
+              <div class="payment-status" id="subscriptionPaymentStatus"></div>
+              <button class="btn-full" onclick="renewSubscription()" style="background:linear-gradient(135deg,var(--teal2),var(--teal));">🔄 Renew Subscription</button>
+            </div>
+            <div class="card" style="margin-top:16px;">
+              <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:16px;">Change Password</div>
+              <div class="form-group">
+                <label class="form-label">New Password</label>
+                <input type="password" class="form-input" id="newPass" placeholder="Enter new password"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Confirm Password</label>
+                <input type="password" class="form-input" id="confPass" placeholder="Confirm new password"/>
+              </div>
+              <button class="btn btn-ghost" onclick="changePassword()">🔐 Update Password</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== ADD/EDIT MEDICINE MODAL ===== -->
+<div class="modal-overlay" id="medModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="medModalTitle">Add Medicine</div>
+      <button class="btn-icon" onclick="closeMedModal()">✕</button>
+    </div>
+    <input type="hidden" id="medId"/>
+    <div class="form-group">
+      <label class="form-label">Medicine Name *</label>
+      <input type="text" class="form-input" id="medName" placeholder="e.g. Napa 500mg"/>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Price (৳) *</label>
+        <input type="number" class="form-input" id="medPrice" placeholder="0.00" min="0" step="0.01"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Quantity *</label>
+        <input type="number" class="form-input" id="medQty" placeholder="0" min="0"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Expiry Date *</label>
+        <input type="date" class="form-input" id="medExpiry"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Box Number *</label>
+        <input type="text" class="form-input" id="medBox" placeholder="e.g. A-12, Shelf-3"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Company / Manufacturer</label>
+      <input type="text" class="form-input" id="medCompany" placeholder="e.g. Square, Beximco"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <select class="form-select" id="medCategory">
+        <option>General</option>
+        <option>Antibiotic</option>
+        <option>Antifungal</option>
+        <option>Painkiller</option>
+        <option>Antacid</option>
+        <option>Vitamin</option>
+        <option>Diabetic</option>
+        <option>Cardiac</option>
+        <option>Syrup</option>
+        <option>Injection</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px;">
+      <button class="btn btn-ghost" onclick="closeMedModal()">Cancel</button>
+      <button class="btn btn-teal" onclick="saveMedicine()">💾 Save Medicine</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RECEIPT MODAL ===== -->
+<div class="receipt-overlay" id="receiptOverlay">
+  <div class="receipt-modal">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:var(--navy);">🧾 Receipt Preview</div>
+      <button class="btn-icon" onclick="closeReceipt()">✕</button>
+    </div>
+    <div id="receiptContent"></div>
+    <div class="receipt-actions">
+      <button class="btn btn-ghost" onclick="closeReceipt()">Close</button>
+      <button class="btn btn-teal" onclick="printReceipt()">🖨️ Print Receipt</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EXPIRY ALERT MODAL ===== -->
+<div class="modal-overlay" id="expiryAlertModal">
+  <div class="modal" style="max-width:760px;">
+    <div class="modal-header">
+      <div class="modal-title">Medicine Expiry Alerts</div>
+      <button class="btn-icon" onclick="closeExpiryAlertModal()">✕</button>
+    </div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.7;">
+      Medicines with fewer than 30 days remaining, or already expired, are listed here.
+    </div>
+    <div class="expiry-modal-list" id="expiryAlertList"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;">
+      <button class="btn btn-ghost" onclick="showPage('medicines');document.getElementById('medFilter').value='expiring';renderMedicines();closeExpiryAlertModal();">Open Expiring Medicines</button>
+      <button class="btn btn-teal" onclick="closeExpiryAlertModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- PRINT STYLES -->
+<style id="printStyles">
+@media print {
+  body > *:not(#printArea) { display: none !important; }
+  #printArea { display: block !important; }
+}
+</style>
+<div id="printArea" style="display:none;"></div>
+
+<script>
+// ============ STATE ============
+let currentUser = null;
+let selectedPlan = 'starter';
+let renewPlan = 'professional';
+let registerPaymentMethod = 'bkash';
+let renewPaymentMethod = 'bkash';
+let cart = [];
+let editMedId = null;
+let currentReceiptData = null;
+let medicinesCache = [];
+let salesCache = [];
+let adminPharmaciesCache = [];
+
+const API_BASE = 'https://pharmacy.from99.com/api/index.php';
+const TOKEN_KEY = 'mv_api_token';
+
+const PLANS = {
+  starter:      { name:'Starter',      price:299,  color:'#0d9488' },
+  professional: { name:'Professional', price:499,  color:'#0f766e' },
+  enterprise:   { name:'Enterprise',   price:999, color:'#0c4a6e' }
+};
+
+// ============ API HELPERS ============
+function getToken(){ return localStorage.getItem(TOKEN_KEY) || ''; }
+function saveToken(token){
+  if(token) localStorage.setItem(TOKEN_KEY, token);
+  else localStorage.removeItem(TOKEN_KEY);
+}
+function getMedicines() { return medicinesCache; }
+function saveMedicines(m){ medicinesCache = Array.isArray(m) ? m : []; }
+function getSales()     { return salesCache; }
+function saveSales(s)   { salesCache = Array.isArray(s) ? s : []; }
+function getAdminPharmacies(){ return adminPharmaciesCache; }
+function saveAdminPharmacies(items){ adminPharmaciesCache = Array.isArray(items) ? items : []; }
+function saveCurrentUser(u){ currentUser = u; }
+function getAlertSeenKey(){ return 'mv_expiry_seen_' + (currentUser?.email || 'guest'); }
+
+async function apiRequest(route, options = {}){
+  const config = {
+    method: options.method || 'GET',
+    headers: {'Content-Type': 'application/json', ...(options.headers || {})}
+  };
+  if(options.auth !== false && getToken()){
+    config.headers.Authorization = `Bearer ${getToken()}`;
+  }
+  if(options.body !== undefined){
+    config.body = JSON.stringify(options.body);
+  }
+  const res = await fetch(`${API_BASE}?route=${encodeURIComponent(route)}`, config);
+  const data = await res.json().catch(() => ({ok:false,message:'Invalid server response'}));
+  if(!res.ok || data.ok === false){
+    throw new Error(data.message || 'Request failed');
+  }
+  return data;
+}
+
+async function refreshMedicines(){
+  if(!currentUser) return [];
+  const data = await apiRequest('medicines');
+  saveMedicines(data.items || []);
+  return medicinesCache;
+}
+
+async function refreshSales(){
+  if(!currentUser) return [];
+  const data = await apiRequest('sales');
+  saveSales(data.items || []);
+  return salesCache;
+}
+
+async function hydrateAppData(){
+  await Promise.all([refreshMedicines(), refreshSales()]);
+}
+
+function getExpiryAlertMedicines(){
+  const now = new Date();
+  return getMedicines()
+    .map(m => {
+      const expiryDate = new Date(m.expiry + 'T00:00:00');
+      const daysLeft = Math.ceil((expiryDate - now) / (1000 * 60 * 60 * 24));
+      return {...m, daysLeft};
+    })
+    .filter(m => m.daysLeft <= 30)
+    .sort((a, b) => a.daysLeft - b.daysLeft);
+}
+
+// ============ TOASTS ============
+function toast(msg, type='success'){
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  const icons = {success:'✅',error:'❌',info:'ℹ️'};
+  t.innerHTML = `<span>${icons[type]||'•'}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.animation='toast-out 0.3s ease forwards'; setTimeout(()=>t.remove(),300); }, 3000);
+}
+
+// ============ AUTH ============
+function openLogin()    { document.getElementById('loginOverlay').style.display='flex'; }
+function openRegister() {
+  document.getElementById('registerOverlay').style.display='flex';
+  selectPlan(selectedPlan);
+}
+function closeAuth()    { document.getElementById('loginOverlay').style.display='none'; document.getElementById('registerOverlay').style.display='none'; }
+function switchToLogin()    { closeAuth(); openLogin(); }
+function switchToRegister() { closeAuth(); openRegister(); }
+function selectLandingPlan(p){ selectedPlan=p; document.querySelectorAll('.plan-card').forEach(c=>c.classList.remove('selected')); event.currentTarget.classList.add('selected'); }
+function formatTaka(amount){ return `৳${Number(amount || 0).toFixed(0)}`; }
+function escapeHtml(value){
+  return String(value ?? '').replace(/[&<>\"']/g, ch => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[ch]));
+}
+function getSelectedPlanPrice(plan){ return PLANS[plan]?.price || 0; }
+function updateRegisterPaymentSummary(){
+  const amountEl = document.getElementById('registerPlanAmount');
+  if(amountEl) amountEl.textContent = formatTaka(getSelectedPlanPrice(selectedPlan));
+}
+function updateRenewPaymentSummary(){
+  const amountEl = document.getElementById('renewPlanAmount');
+  if(amountEl) amountEl.textContent = formatTaka(getSelectedPlanPrice(renewPlan));
+}
+function selectRegisterPaymentMethod(method){
+  registerPaymentMethod = method;
+  ['bkash','nagad'].forEach(x => {
+    const el = document.getElementById('reg-method-' + x);
+    if(el) el.classList.toggle('active', x === method);
+  });
+}
+function selectRenewPaymentMethod(method){
+  renewPaymentMethod = method;
+  ['bkash','nagad'].forEach(x => {
+    const el = document.getElementById('renew-method-' + x);
+    if(el) el.classList.toggle('active', x === method);
+  });
+}
+function getRegisterPaymentPayload(){
+  return {
+    paymentMethod: registerPaymentMethod,
+    senderNumber: document.getElementById('regSenderNumber').value.trim(),
+    transactionId: document.getElementById('regTransactionId').value.trim(),
+    paymentAmount: getSelectedPlanPrice(selectedPlan)
+  };
+}
+function getRenewPaymentPayload(){
+  return {
+    paymentMethod: renewPaymentMethod,
+    senderNumber: document.getElementById('renewSenderNumber').value.trim(),
+    transactionId: document.getElementById('renewTransactionId').value.trim(),
+    paymentAmount: getSelectedPlanPrice(renewPlan)
+  };
+}
+function validateSubscriptionPayment(payment){
+  if(!['bkash','nagad'].includes(payment.paymentMethod)){
+    toast('Please choose bKash or Nagad','error');
+    return false;
+  }
+  if(!payment.senderNumber || !payment.transactionId){
+    toast('Sender number and transaction ID are required','error');
+    return false;
+  }
+  return true;
+}
+function getPaymentStatusLabel(status){
+  if(status === 'verified') return 'Verified';
+  if(status === 'rejected') return 'Rejected';
+  return 'Pending verification';
+}
+function getPaymentMethodLabel(method){
+  if(method === 'bkash') return 'bKash';
+  if(method === 'nagad') return 'Nagad';
+  return method || 'N/A';
+}
+
+function selectPlan(p){
+  selectedPlan = p;
+  ['starter','professional','enterprise'].forEach(x => document.getElementById('po-'+x).classList.remove('active'));
+  document.getElementById('po-'+p).classList.add('active');
+  updateRegisterPaymentSummary();
+}
+
+async function doRegister(){
+  const shop=document.getElementById('regShop').value.trim();
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const phone=document.getElementById('regPhone').value.trim();
+  const pass=document.getElementById('regPassword').value;
+  const payment = getRegisterPaymentPayload();
+  if(!shop||!name||!email||!pass){ toast('Please fill all required fields','error'); return; }
+  if(pass.length<6){ toast('Password must be at least 6 characters','error'); return; }
+  if(!validateSubscriptionPayment(payment)) return;
+  try{
+    const data = await apiRequest('auth/register', {
+      method:'POST',
+      auth:false,
+      body:{shop,name,email,phone,password:pass,plan:selectedPlan,...payment}
+    });
+    saveToken(data.token);
+    saveCurrentUser(data.user);
+    closeAuth();
+    await launchApp();
+    toast(`Welcome to MediVault, ${name}! 🎉`);
+  }catch(err){
+    toast(err.message,'error');
+  }
+}
+
+async function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPassword').value;
+  try{
+    const data = await apiRequest('auth/login', {
+      method:'POST',
+      auth:false,
+      body:{email,password:pass}
+    });
+    saveToken(data.token);
+    saveCurrentUser(data.user);
+    closeAuth();
+    await launchApp();
+    toast(`Welcome back, ${data.user.name}! 👋`);
+  }catch(err){
+    toast(err.message,'error');
+  }
+}
+
+async function doLogout(){
+  try{ if(getToken()) await apiRequest('auth/logout', {method:'POST'}); }catch(_err){}
+  saveToken('');
+  currentUser=null; cart=[];
+  saveMedicines([]);
+  saveSales([]);
+  document.getElementById('appPage').style.display='none';
+  document.getElementById('landingPage').style.display='flex';
+  toast('Signed out successfully','info');
+}
+
+async function checkSession(){
+  if(!getToken()) return;
+  try{
+    const data = await apiRequest('auth/me');
+    saveCurrentUser(data.user);
+    await launchApp();
+  }catch(_err){
+    saveToken('');
+    currentUser = null;
+  }
+}
+
+// ============ APP LAUNCH ============
+async function launchApp(){
+  document.getElementById('landingPage').style.display='none';
+  document.getElementById('appPage').style.display='block';
+  updateSidebar();
+  await hydrateAppData();
+  await showPage('dashboard');
+  maybeShowExpiryAlerts();
+}
+
+function updateSidebar(){
+  if(!currentUser)return;
+  document.getElementById('sidebarName').textContent = currentUser.shop || currentUser.name;
+  document.getElementById('sidebarPlan').textContent = PLANS[currentUser.plan]?.name + ' Plan' || 'Plan';
+  document.getElementById('sidebarAvatar').textContent = (currentUser.name||'A')[0].toUpperCase();
+  const isAdmin = currentUser.role === 'admin';
+  document.querySelectorAll('.admin-only').forEach(el => {
+    el.style.display = isAdmin ? '' : 'none';
+  });
+}
+
+// ============ PAGE NAVIGATION ============
+async function showPage(p){
+  if(p === 'admin' && currentUser?.role !== 'admin'){
+    toast('Only admin can open this page','error');
+    return;
+  }
+  document.querySelectorAll('.page-section').forEach(s=>s.style.display='none');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+p);
+  if(pg){pg.style.display='block';pg.style.animation='fadeIn 0.4s ease';}
+  const nav=document.getElementById('nav-'+p);
+  if(nav)nav.classList.add('active');
+  if(['dashboard','medicines','find','sell'].includes(p)) await refreshMedicines();
+  if(['dashboard','sales'].includes(p)) await refreshSales();
+  if(p==='dashboard')renderDashboard();
+  if(p==='medicines')renderMedicines();
+  if(p==='find')renderFind();
+  if(p==='sell')renderSellSearch();
+  if(p==='sales')renderSales();
+  if(p==='admin') await refreshAdminPharmacies();
+  if(p==='profile')renderProfile();
+}
+
+function updateExpiryBanner(){
+  const banner = document.getElementById('expiryAlertBanner');
+  const title = document.getElementById('expiryAlertBannerTitle');
+  const text = document.getElementById('expiryAlertBannerText');
+  if(!banner || !title || !text || !currentUser) return;
+  const alerts = getExpiryAlertMedicines();
+  const expired = alerts.filter(m => m.daysLeft < 0);
+  const expiring = alerts.filter(m => m.daysLeft >= 0);
+  if(!alerts.length){
+    banner.classList.remove('show');
+    return;
+  }
+  banner.classList.add('show');
+  title.textContent = expired.length ? 'Urgent expiry warning' : 'Medicine expiry alert';
+  text.textContent = expired.length
+    ? `${expired.length} medicine(s) already expired and ${expiring.length} more will expire within 30 days.`
+    : `${expiring.length} medicine(s) will expire within the next 30 days.`;
+}
+
+function renderExpiryAlertList(){
+  const list = document.getElementById('expiryAlertList');
+  if(!list) return;
+  const alerts = getExpiryAlertMedicines();
+  if(!alerts.length){
+    list.innerHTML = `<div class="empty-state" style="padding:24px 12px;"><span class="empty-icon" style="font-size:32px;animation:none;">OK</span><h3>No expiry alerts</h3><p>There are no medicines expiring in the next 30 days.</p></div>`;
+    return;
+  }
+  list.innerHTML = alerts.map(m => `
+    <div class="expiry-modal-item ${m.daysLeft < 0 ? 'expired' : ''}">
+      <div>
+        <h4>${m.name}</h4>
+        <p>Box: ${m.box} | Stock: ${m.qty} | Expiry: ${m.expiry}${m.company ? ` | Company: ${m.company}` : ''}</p>
+      </div>
+      <div class="expiry-day-tag ${m.daysLeft < 0 ? 'expired' : ''}">
+        ${m.daysLeft < 0 ? `${Math.abs(m.daysLeft)} day(s) overdue` : `${m.daysLeft} day(s) left`}
+      </div>
+    </div>
+  `).join('');
+}
+
+function showExpiryAlertModal(forceOpen=false){
+  if(!currentUser) return;
+  renderExpiryAlertList();
+  const alerts = getExpiryAlertMedicines();
+  if(!alerts.length && !forceOpen) return;
+  document.getElementById('expiryAlertModal').style.display = 'flex';
+  localStorage.setItem(getAlertSeenKey(), new Date().toDateString());
+}
+
+function closeExpiryAlertModal(){
+  document.getElementById('expiryAlertModal').style.display = 'none';
+}
+
+function maybeShowExpiryAlerts(forceOpen=false){
+  if(!currentUser) return;
+  updateExpiryBanner();
+  const alerts = getExpiryAlertMedicines();
+  if(!alerts.length) return;
+  const seenToday = localStorage.getItem(getAlertSeenKey()) === new Date().toDateString();
+  if(forceOpen || !seenToday){
+    showExpiryAlertModal(forceOpen);
+  }
+}
+
+function copyDbImportCommand(){
+  const cmd = 'mysql -u root -p pharmacy_saas < pharmacy_saas_mysql.sql';
+  navigator.clipboard.writeText(cmd)
+    .then(() => toast('MySQL import command copied', 'info'))
+    .catch(() => toast('Copy failed. Use: ' + cmd, 'error'));
+}
+
+// ============ DASHBOARD ============
+function renderDashboard(){
+  if(!currentUser)return;
+  const meds=getMedicines();
+  const sales=getSales();
+  const now=new Date();
+  const hour=now.getHours();
+  const greet=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+  document.getElementById('dashWelcome').textContent = (hour<12?'Good morning ☀️':hour<17?'Good afternoon 🌤️':'Good evening 🌙')+', '+currentUser.name+'!';
+
+  // Sub status
+  const expiry=new Date(currentUser.subExpiry);
+  const daysLeft=Math.ceil((expiry-now)/(1000*60*60*24));
+  document.getElementById('subPlanName').textContent=PLANS[currentUser.plan]?.name+' Plan';
+  document.getElementById('subDaysLeft').textContent=daysLeft>0?`${daysLeft} days remaining · Expires ${expiry.toLocaleDateString()}`:'⚠️ Subscription expired!';
+
+  // Stats
+  const totalSalesAmt=sales.reduce((a,s)=>a+s.total,0);
+  const todaySales=sales.filter(s=>new Date(s.date).toDateString()===now.toDateString());
+  const lowStock=meds.filter(m=>m.qty>0&&m.qty<=10);
+  const expiredMeds=meds.filter(m=>new Date(m.expiry)<now);
+  const expiringMeds=meds.filter(m=>{const d=(new Date(m.expiry)-now)/(1000*60*60*24);return d>=0&&d<=30;});
+  updateExpiryBanner();
+  document.getElementById('dashStats').innerHTML=`
+    <div class="stat-card teal fade-in" style="animation-delay:0s">
+      <div class="stat-icon">💰</div>
+      <div class="stat-value">৳${totalSalesAmt.toFixed(0)}</div>
+      <div class="stat-label">Total Revenue</div>
+    </div>
+    <div class="stat-card green fade-in" style="animation-delay:0.1s">
+      <div class="stat-icon">📦</div>
+      <div class="stat-value">${meds.length}</div>
+      <div class="stat-label">Total Medicines</div>
+    </div>
+    <div class="stat-card amber fade-in" style="animation-delay:0.2s">
+      <div class="stat-icon">🧾</div>
+      <div class="stat-value">${todaySales.length}</div>
+      <div class="stat-label">Today's Sales</div>
+    </div>
+    <div class="stat-card red fade-in" style="animation-delay:0.3s">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-value">${lowStock.length+expiredMeds.length+expiringMeds.length}</div>
+      <div class="stat-label">Alerts</div>
+    </div>
+  `;
+
+  // Chart
+  const days7=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const vals=days7.map((_,i)=>{
+    const d=new Date(now); d.setDate(d.getDate()-6+i);
+    const ds=d.toDateString();
+    return sales.filter(s=>new Date(s.date).toDateString()===ds).reduce((a,s)=>a+s.total,0);
+  });
+  const maxV=Math.max(...vals,1);
+  document.getElementById('salesChart').innerHTML=`
+    <div style="display:flex;align-items:flex-end;gap:8px;height:140px;padding-bottom:20px;position:relative;">
+      ${vals.map((v,i)=>`
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;">
+          <div style="font-size:9px;color:var(--muted);">৳${v>0?v:''}</div>
+          <div style="width:100%;border-radius:5px 5px 0 0;background:linear-gradient(to top,var(--teal),var(--teal2));opacity:${v>0?'0.85':'0.15'};height:${Math.max((v/maxV)*100,4)}%;transition:height 0.5s ease;min-height:4px;"></div>
+          <div style="font-size:9px;color:var(--muted);margin-top:2px;">${days7[i]}</div>
+        </div>`).join('')}
+    </div>`;
+
+  // Alerts
+  let alertsHtml='';
+  if(expiredMeds.length) alertsHtml+=`<div class="expiry-warning">🚫 <strong>${expiredMeds.length} medicine(s) expired</strong> — remove from inventory</div>`;
+  if(expiringMeds.length) alertsHtml+=`<div class="expiry-warning">⏰ <strong>${expiringMeds.length} medicine(s) expiring within 30 days</strong></div>`;
+  if(lowStock.length) alertsHtml+=`<div class="expiry-warning" style="background:#fef3c7;">📦 <strong>${lowStock.length} medicine(s) have low stock (≤10)</strong></div>`;
+  if(!alertsHtml) alertsHtml='<div style="color:var(--green);font-size:14px;font-weight:500;">✅ All good! No alerts at the moment.</div>';
+  document.getElementById('dashAlerts').innerHTML=alertsHtml;
+
+  // Recent sales
+  const recent=sales.slice(-5).reverse();
+  if(recent.length){
+    document.getElementById('dashRecentSales').innerHTML=`
+      <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Total</th></tr></thead>
+        <tbody>${recent.map(s=>`
+          <tr>
+            <td>${new Date(s.date).toLocaleDateString()}</td>
+            <td>${s.customer||'Walk-in'}</td>
+            <td>${s.items.length} item(s)</td>
+            <td><strong>৳${s.total.toFixed(2)}</strong></td>
+          </tr>`).join('')}
+        </tbody>
+      </table></div>`;
+  } else {
+    document.getElementById('dashRecentSales').innerHTML='<div class="empty-state" style="padding:20px;"><span class="empty-icon" style="font-size:32px;animation:none;">📋</span><p>No sales yet</p></div>';
+  }
+}
+
+// ============ MEDICINES ============
+function openAddMedicine(){
+  editMedId=null;
+  document.getElementById('medModalTitle').textContent='Add Medicine';
+  ['medId','medName','medPrice','medQty','medExpiry','medBox','medCompany'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('medCategory').value='General';
+  document.getElementById('medModal').style.display='flex';
+}
+function openEditMedicine(id){
+  const meds=getMedicines();
+  const m=meds.find(x=>x.id===id); if(!m)return;
+  editMedId=id;
+  document.getElementById('medModalTitle').textContent='Edit Medicine';
+  document.getElementById('medId').value=m.id;
+  document.getElementById('medName').value=m.name;
+  document.getElementById('medPrice').value=m.price;
+  document.getElementById('medQty').value=m.qty;
+  document.getElementById('medExpiry').value=m.expiry;
+  document.getElementById('medBox').value=m.box;
+  document.getElementById('medCompany').value=m.company||'';
+  document.getElementById('medCategory').value=m.category||'General';
+  document.getElementById('medModal').style.display='flex';
+}
+function closeMedModal(){ document.getElementById('medModal').style.display='none'; }
+
+async function saveMedicine(){
+  const name=document.getElementById('medName').value.trim();
+  const price=parseFloat(document.getElementById('medPrice').value);
+  const qty=parseInt(document.getElementById('medQty').value);
+  const expiry=document.getElementById('medExpiry').value;
+  const box=document.getElementById('medBox').value.trim();
+  if(!name||isNaN(price)||isNaN(qty)||!expiry||!box){ toast('Please fill all required fields','error'); return; }
+  const payload={name,price,qty,expiry,box,
+    company:document.getElementById('medCompany').value,
+    category:document.getElementById('medCategory').value};
+  try{
+    if(editMedId){
+      await apiRequest(`medicines/${editMedId}`, {method:'PUT', body:payload});
+      toast('Medicine updated successfully ✅');
+    } else {
+      await apiRequest('medicines', {method:'POST', body:payload});
+      toast('Medicine added successfully ✅');
+    }
+    await refreshMedicines();
+    closeMedModal();
+    renderMedicines();
+    maybeShowExpiryAlerts(true);
+  }catch(err){
+    toast(err.message,'error');
+  }
+}
+
+async function deleteMedicine(id){
+  if(!confirm('Delete this medicine?'))return;
+  try{
+    await apiRequest(`medicines/${id}`, {method:'DELETE'});
+    await refreshMedicines();
+    renderMedicines();
+    toast('Medicine deleted','info');
+  }catch(err){
+    toast(err.message,'error');
+  }
+}
+
+function getMedStatus(m){
+  const now=new Date();
+  const exp=new Date(m.expiry);
+  const daysToExp=(exp-now)/(1000*60*60*24);
+  if(exp<now) return {label:'Expired',cls:'badge-red'};
+  if(daysToExp<=30) return {label:'Expiring Soon',cls:'badge-amber'};
+  if(m.qty===0) return {label:'Out of Stock',cls:'badge-red'};
+  if(m.qty<=10) return {label:'Low Stock',cls:'badge-amber'};
+  return {label:'In Stock',cls:'badge-green'};
+}
+
+function renderMedicines(){
+  let meds=getMedicines();
+  const q=(document.getElementById('medSearch')?.value||'').toLowerCase();
+  const f=document.getElementById('medFilter')?.value||'all';
+  const now=new Date();
+  if(q) meds=meds.filter(m=>m.name.toLowerCase().includes(q)||m.box.toLowerCase().includes(q));
+  if(f==='ok') meds=meds.filter(m=>m.qty>10&&new Date(m.expiry)>now);
+  if(f==='low') meds=meds.filter(m=>m.qty>0&&m.qty<=10);
+  if(f==='expired') meds=meds.filter(m=>new Date(m.expiry)<now);
+  if(f==='expiring') meds=meds.filter(m=>{const d=(new Date(m.expiry)-now)/(1000*60*60*24);return d>=0&&d<=30;});
+  const body=document.getElementById('medTableBody');
+  const empty=document.getElementById('medEmpty');
+  if(!meds.length){body.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  body.innerHTML=meds.map(m=>{
+    const st=getMedStatus(m);
+    const expD=new Date(m.expiry);
+    const daysLeft=Math.ceil((expD-now)/(1000*60*60*24));
+    const expiryClass=daysLeft<0?'expiry-expired':daysLeft<=30?'expiry-near':'';
+    return `<tr style="animation:fadeIn 0.3s ease">
+      <td><div style="font-weight:600">${m.name}</div><div style="font-size:11px;color:var(--muted)">${m.company||''} ${m.category?'· '+m.category:''}</div></td>
+      <td><strong>৳${parseFloat(m.price).toFixed(2)}</strong></td>
+      <td class="${expiryClass}">${m.expiry}</td>
+      <td>${m.qty<=10?`<span class="${m.qty===0?'out-stock':'low-stock'}">${m.qty}</span>`:m.qty}</td>
+      <td><span style="background:var(--teal3);color:var(--teal-dark);padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;">${m.box}</span></td>
+      <td><span class="badge ${st.cls}">${st.label}</span></td>
+      <td style="display:flex;gap:6px;">
+        <button class="btn-icon" onclick="openEditMedicine('${m.id}')" title="Edit">✏️</button>
+        <button class="btn-icon" onclick="deleteMedicine('${m.id}')" title="Delete" style="color:var(--red)">🗑️</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ============ FIND MEDICINE ============
+function renderFind(){
+  const q=(document.getElementById('findSearch')?.value||'').toLowerCase();
+  const meds=getMedicines();
+  const container=document.getElementById('findResults');
+  if(!q){ container.innerHTML=`<div class="empty-state"><span class="empty-icon">🔍</span><h3>Start searching</h3><p>Type a medicine name or box number above</p></div>`; return; }
+  const found=meds.filter(m=>m.name.toLowerCase().includes(q)||m.box.toLowerCase().includes(q)||(m.company||'').toLowerCase().includes(q));
+  if(!found.length){ container.innerHTML=`<div class="empty-state"><span class="empty-icon">😔</span><h3>No results for "${q}"</h3><p>Try a different search term</p></div>`; return; }
+  container.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;">
+    ${found.map(m=>{
+      const st=getMedStatus(m);
+      const now=new Date();
+      const daysLeft=Math.ceil((new Date(m.expiry)-now)/(1000*60*60*24));
+      return `<div class="card fade-in" style="padding:20px;">
+        <div style="display:flex;align-items:start;justify-content:space-between;margin-bottom:12px;">
+          <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--navy);">${m.name}</div>
+          <span class="badge ${st.cls}">${st.label}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+          <div><div style="color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600;margin-bottom:2px;">Price</div><strong>৳${parseFloat(m.price).toFixed(2)}</strong></div>
+          <div><div style="color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600;margin-bottom:2px;">Quantity</div><strong>${m.qty}</strong></div>
+          <div><div style="color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600;margin-bottom:2px;">Box Location</div>
+            <span style="background:var(--teal3);color:var(--teal-dark);padding:2px 8px;border-radius:5px;font-size:12px;font-weight:700;">${m.box}</span>
+          </div>
+          <div><div style="color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600;margin-bottom:2px;">Expiry</div>
+            <span class="${daysLeft<0?'expiry-expired':daysLeft<=30?'expiry-near':''}">${m.expiry}</span>
+          </div>
+          ${m.company?`<div style="grid-column:span 2"><div style="color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600;margin-bottom:2px;">Manufacturer</div>${m.company}</div>`:''}
+        </div>
+        <button class="btn btn-teal btn-sm" style="margin-top:12px;width:100%;" onclick="showPage('sell');setTimeout(()=>{document.getElementById('sellSearch').value='${m.name}';renderSellSearch();},100)">🛒 Sell This</button>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+// ============ SELL ============
+function renderSellSearch(){
+  const q=(document.getElementById('sellSearch')?.value||'').toLowerCase();
+  const container=document.getElementById('sellSearchResults');
+  updateCart();
+  if(!q){container.innerHTML='';return;}
+  const meds=getMedicines().filter(m=>m.name.toLowerCase().includes(q)&&m.qty>0&&new Date(m.expiry)>=new Date());
+  if(!meds.length){container.innerHTML=`<div style="padding:12px;color:var(--muted);font-size:13px;">No available medicines found</div>`;return;}
+  container.innerHTML=`<div class="medicine-search-result">
+    ${meds.map(m=>`
+      <div class="med-result-item" onclick="addToCart('${m.id}')">
+        <div>
+          <div class="med-name">${m.name}</div>
+          <div class="med-meta">Box: ${m.box} · Stock: ${m.qty} · Exp: ${m.expiry}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-weight:700;color:var(--teal);">৳${parseFloat(m.price).toFixed(2)}</div>
+          <div style="font-size:11px;color:var(--muted);">per unit</div>
+        </div>
+      </div>`).join('')}
+  </div>`;
+}
+
+function addToCart(id){
+  const meds=getMedicines();
+  const m=meds.find(x=>x.id===id); if(!m)return;
+  const existing=cart.find(c=>c.id===id);
+  if(existing){
+    if(existing.qty>=m.qty){toast('Not enough stock!','error');return;}
+    existing.qty++;
+  } else {
+    cart.push({id:m.id,name:m.name,price:m.price,qty:1,maxQty:m.qty,box:m.box});
+  }
+  updateCart();
+  toast(`${m.name} added to cart`,'info');
+}
+
+function removeFromCart(id){
+  cart=cart.filter(c=>c.id!==id);
+  updateCart();
+}
+
+function changeCartQty(id,delta){
+  const item=cart.find(c=>c.id===id);
+  if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0){cart=cart.filter(c=>c.id!==id);}
+  else if(item.qty>item.maxQty){item.qty=item.maxQty;toast('Maximum stock reached!','error');}
+  updateCart();
+}
+
+function updateCart(){
+  const body=document.getElementById('cartBody');
+  const empty=document.getElementById('cartEmpty');
+  if(!body)return;
+  if(!cart.length){body.innerHTML='';empty.style.display='block';updateSummary();return;}
+  empty.style.display='none';
+  body.innerHTML=cart.map(c=>`
+    <tr>
+      <td><div style="font-weight:600;font-size:13px;">${c.name}</div><div style="font-size:11px;color:var(--muted);">Box: ${c.box}</div></td>
+      <td>৳${parseFloat(c.price).toFixed(2)}</td>
+      <td>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeCartQty('${c.id}',-1)">−</button>
+          <span style="font-weight:600;min-width:20px;text-align:center;">${c.qty}</span>
+          <button class="qty-btn" onclick="changeCartQty('${c.id}',1)">+</button>
+        </div>
+      </td>
+      <td><strong>৳${(c.price*c.qty).toFixed(2)}</strong></td>
+      <td><button class="btn-icon" onclick="removeFromCart('${c.id}')" style="color:var(--red)">✕</button></td>
+    </tr>`).join('');
+  updateSummary();
+}
+
+function updateSummary(){
+  const subtotal=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  const disc=parseFloat(document.getElementById('discountPct')?.value||0);
+  const discAmt=subtotal*(disc/100);
+  const total=subtotal-discAmt;
+  if(document.getElementById('sumSubtotal')) document.getElementById('sumSubtotal').textContent='৳'+subtotal.toFixed(2);
+  if(document.getElementById('sumDiscount')) document.getElementById('sumDiscount').textContent='-৳'+discAmt.toFixed(2);
+  if(document.getElementById('sumTotal')) document.getElementById('sumTotal').textContent='৳'+total.toFixed(2);
+}
+
+async function confirmSale(){
+  if(!cart.length){toast('Cart is empty!','error');return;}
+  const subtotal=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  const disc=parseFloat(document.getElementById('discountPct')?.value||0);
+  const discAmt=subtotal*(disc/100);
+  const total=subtotal-discAmt;
+  const customer=document.getElementById('customerName')?.value||'Walk-in Customer';
+  const phone=document.getElementById('customerPhone')?.value||'';
+  const doctor=document.getElementById('doctorName')?.value||'';
+  const saleId='INV-'+Date.now();
+  const sale={id:saleId,date:new Date().toISOString(),customer,phone,doctor,
+    items:[...cart],subtotal,discountPct:disc,discountAmt:discAmt,total};
+  try{
+    await apiRequest('sales', {method:'POST', body:sale});
+    await Promise.all([refreshMedicines(), refreshSales()]);
+    currentReceiptData=sale;
+    showReceipt(sale);
+    cart=[];
+    ['customerName','customerPhone','doctorName'].forEach(id=>{if(document.getElementById(id))document.getElementById(id).value='';});
+    if(document.getElementById('discountPct'))document.getElementById('discountPct').value='0';
+    updateCart();
+    maybeShowExpiryAlerts();
+    toast('Sale completed! 🎉');
+  }catch(err){
+    toast(err.message,'error');
+  }
+}
+
+// ============ RECEIPT ============
+function showReceipt(sale){
+  const shop=currentUser.shop||'MediVault Pharmacy';
+  const address=currentUser.address||'';
+  const phone=currentUser.phone||'';
+  const now=new Date(sale.date);
+  const html=`<div class="thermal">
+    <div class="thermal-center thermal-large">${shop}</div>
+    ${address?`<div class="thermal-center" style="font-size:10px;">${address}</div>`:''}
+    ${phone?`<div class="thermal-center" style="font-size:10px;">Tel: ${phone}</div>`:''}
+    <div class="thermal-divider"></div>
+    <div class="thermal-row"><span>Receipt#:</span><span class="thermal-bold">${sale.id}</span></div>
+    <div class="thermal-row"><span>Date:</span><span>${now.toLocaleDateString()}</span></div>
+    <div class="thermal-row"><span>Time:</span><span>${now.toLocaleTimeString()}</span></div>
+    <div class="thermal-row"><span>Customer:</span><span>${sale.customer||'Walk-in'}</span></div>
+    ${sale.phone?`<div class="thermal-row"><span>Phone:</span><span>${sale.phone}</span></div>`:''}
+    ${sale.doctor?`<div class="thermal-row"><span>Doctor:</span><span>${sale.doctor}</span></div>`:''}
+    <div class="thermal-divider"></div>
+    <div class="thermal-bold" style="margin-bottom:4px;">ITEMS:</div>
+    ${sale.items.map(i=>`
+      <div class="thermal-item">
+        <div>${i.name}</div>
+        <div class="thermal-row"><span>${i.qty} x ৳${parseFloat(i.price).toFixed(2)}</span><span class="thermal-bold">৳${(i.qty*i.price).toFixed(2)}</span></div>
+      </div>`).join('')}
+    <div class="thermal-divider"></div>
+    <div class="thermal-row"><span>Subtotal:</span><span>৳${sale.subtotal.toFixed(2)}</span></div>
+    ${sale.discountAmt>0?`<div class="thermal-row"><span>Discount (${sale.discountPct}%):</span><span>-৳${sale.discountAmt.toFixed(2)}</span></div>`:''}
+    <div class="thermal-divider"></div>
+    <div class="thermal-row thermal-large"><span>TOTAL:</span><span>৳${sale.total.toFixed(2)}</span></div>
+    <div class="thermal-divider"></div>
+    <div class="thermal-center" style="font-size:10px;margin-top:4px;">Thank you for your purchase!</div>
+    <div class="thermal-center" style="font-size:10px;">Powered by MediVault</div>
+  </div>`;
+  document.getElementById('receiptContent').innerHTML=html;
+  document.getElementById('receiptOverlay').style.display='flex';
+}
+
+function closeReceipt(){ document.getElementById('receiptOverlay').style.display='none'; }
+
+function printReceipt(){
+  const content=document.getElementById('receiptContent').innerHTML;
+  const w=window.open('','_blank','width=400,height=600');
+  w.document.write(`<html><head><title>Receipt</title>
+  <style>
+    body{font-family:'Courier New',monospace;font-size:12px;margin:0;padding:10px;}
+    .thermal{width:100%;max-width:280px;margin:0 auto;}
+    .thermal-center{text-align:center;}
+    .thermal-divider{border-top:1px dashed #000;margin:6px 0;}
+    .thermal-bold{font-weight:700;}
+    .thermal-large{font-size:14px;font-weight:700;}
+    .thermal-row{display:flex;justify-content:space-between;}
+    .thermal-item{margin:3px 0;}
+  </style></head><body>`+content+'</body></html>');
+  w.document.close();
+  w.focus();
+  setTimeout(()=>{w.print();},300);
+}
+
+// ============ SALES HISTORY ============
+function renderSales(){
+  let sales=getSales();
+  const q=(document.getElementById('salesSearch')?.value||'').toLowerCase();
+  const from=document.getElementById('salesDateFrom')?.value;
+  const to=document.getElementById('salesDateTo')?.value;
+  const sort=document.getElementById('salesSort')?.value||'newest';
+  if(q) sales=sales.filter(s=>(s.customer||'').toLowerCase().includes(q)||s.items.some(i=>i.name.toLowerCase().includes(q)));
+  if(from) sales=sales.filter(s=>new Date(s.date)>=new Date(from));
+  if(to) sales=sales.filter(s=>new Date(s.date)<=new Date(to+' 23:59:59'));
+  if(sort==='newest') sales.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  if(sort==='oldest') sales.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  if(sort==='highest') sales.sort((a,b)=>b.total-a.total);
+  if(sort==='lowest') sales.sort((a,b)=>a.total-b.total);
+  const body=document.getElementById('salesTableBody');
+  const empty=document.getElementById('salesEmpty');
+  const totBar=document.getElementById('salesTotalsBar');
+  if(!sales.length){body.innerHTML='';empty.style.display='block';totBar.style.display='none';return;}
+  empty.style.display='none';
+  totBar.style.display='flex';
+  const totalRev=sales.reduce((a,s)=>a+s.total,0);
+  document.getElementById('totalSalesCount').textContent=sales.length;
+  document.getElementById('totalSalesRevenue').textContent='৳'+totalRev.toFixed(2);
+  body.innerHTML=sales.map((s,i)=>`<tr style="animation:fadeIn 0.3s ease ${i*0.03}s both">
+    <td><span class="badge badge-blue">${s.id.split('-')[1]||i+1}</span></td>
+    <td>${new Date(s.date).toLocaleString()}</td>
+    <td>${s.customer||'Walk-in'}</td>
+    <td>${s.items.map(x=>x.name).join(', ')}</td>
+    <td><strong>৳${s.total.toFixed(2)}</strong></td>
+    <td>${s.discountPct>0?`<span class="badge badge-amber">${s.discountPct}%</span>`:'—'}</td>
+    <td><button class="btn btn-ghost btn-sm" onclick="currentReceiptData=getSaleById('${s.id}');showReceipt(currentReceiptData)">🧾 Receipt</button></td>
+  </tr>`).join('');
+}
+
+function getSaleById(id){ return getSales().find(s=>s.id===id); }
+
+// ============ ADMIN ============
+async function refreshAdminPharmacies(showToast = false){
+  if(currentUser?.role !== 'admin') return [];
+  try{
+    const data = await apiRequest('admin/pharmacies');
+    saveAdminPharmacies(data.items || []);
+    renderAdminPage();
+    if(showToast) toast('Pharmacy list refreshed');
+    return adminPharmaciesCache;
+  }catch(err){
+    toast(err.message,'error');
+    return [];
+  }
+}
+
+function renderAdminPage(){
+  const body = document.getElementById('adminPharmacyTableBody');
+  const empty = document.getElementById('adminPharmacyEmpty');
+  if(!body || !empty) return;
+  const items = getAdminPharmacies();
+  if(!items.length){
+    body.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  body.innerHTML = items.map(item => `
+    <tr>
+      <td>
+        <div style="font-weight:700;">${escapeHtml(item.shop)}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">Owner: ${escapeHtml(item.ownerName || '')}</div>
+        <div style="font-size:12px;color:var(--muted);">${escapeHtml(item.email || '')}${item.phone ? ` · ${escapeHtml(item.phone)}` : ''}</div>
+      </td>
+      <td>
+        <div style="font-weight:700;color:var(--teal-dark);">${escapeHtml(PLANS[item.plan]?.name || item.plan || 'Plan')}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">Expires: ${item.subExpiry ? new Date(item.subExpiry).toLocaleDateString() : 'N/A'}</div>
+      </td>
+      <td>
+        <div style="font-weight:700;">${escapeHtml(getPaymentMethodLabel(item.paymentMethod))}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">Sender: ${escapeHtml(item.senderNumber || 'N/A')}</div>
+        <div style="font-size:12px;color:var(--muted);">TXN: ${escapeHtml(item.transactionId || 'N/A')}</div>
+        <div style="font-size:12px;color:var(--muted);">Amount: ${escapeHtml(formatTaka(item.paymentAmount || 0))}</div>
+      </td>
+      <td>
+        <select class="form-select" id="admin-payment-${item.id}" style="min-width:140px;">
+          ${['pending','verified','rejected'].map(status => `<option value="${status}" ${item.paymentStatus===status?'selected':''}>${status}</option>`).join('')}
+        </select>
+      </td>
+      <td>
+        <select class="form-select" id="admin-account-${item.id}" style="min-width:130px;">
+          ${['active','inactive'].map(status => `<option value="${status}" ${item.accountStatus===status?'selected':''}>${status}</option>`).join('')}
+        </select>
+      </td>
+      <td>
+        <button class="btn btn-teal btn-sm" onclick="updateAdminPharmacy(${item.id})">Save</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function updateAdminPharmacy(pharmacyId){
+  const paymentStatus = document.getElementById(`admin-payment-${pharmacyId}`)?.value;
+  const accountStatus = document.getElementById(`admin-account-${pharmacyId}`)?.value;
+  try{
+    await apiRequest(`admin/pharmacies/${pharmacyId}`, {
+      method:'PUT',
+      body:{paymentStatus, accountStatus}
+    });
+    toast('Pharmacy updated successfully');
+    await refreshAdminPharmacies();
+  }catch(err){
+    toast(err.message,'error');
+  }
+}
+
+// ============ PROFILE ============
+function renderProfile(){
+  if(!currentUser)return;
+  document.getElementById('profShop').value=currentUser.shop||'';
+  document.getElementById('profName').value=currentUser.name||'';
+  document.getElementById('profEmail').value=currentUser.email||'';
+  document.getElementById('profPhone').value=currentUser.phone||'';
+  document.getElementById('profAddress').value=currentUser.address||'';
+  const now=new Date();
+  const exp=new Date(currentUser.subExpiry);
+  const days=Math.ceil((exp-now)/(1000*60*60*24));
+  document.getElementById('currentPlanBadge').innerHTML=
+    `<span style="background:rgba(13,148,136,0.25);color:var(--teal2);padding:6px 16px;border-radius:100px;font-weight:700;font-size:14px;">✦ ${PLANS[currentUser.plan]?.name} Plan</span>`;
+  document.getElementById('subExpiry').innerHTML=
+    days>0?`Expires in <strong>${days} days</strong> (${exp.toLocaleDateString()})`:'<span style="color:#f87171;">⚠️ Subscription expired!</span>';
+  const paymentStatusEl = document.getElementById('subscriptionPaymentStatus');
+  if(paymentStatusEl){
+    if(currentUser.paymentMethod && currentUser.transactionId){
+      paymentStatusEl.innerHTML = `Latest payment: <strong>${escapeHtml(getPaymentMethodLabel(currentUser.paymentMethod))}</strong> · Sender <strong>${escapeHtml(currentUser.senderNumber || '')}</strong> · TXN <strong>${escapeHtml(currentUser.transactionId)}</strong> · Amount <strong>${escapeHtml(formatTaka(currentUser.paymentAmount || getSelectedPlanPrice(currentUser.plan)))}</strong><br>Status: <strong>${escapeHtml(getPaymentStatusLabel(currentUser.paymentStatus))}</strong>`;
+    } else {
+      paymentStatusEl.textContent = 'No subscription payment has been submitted yet.';
+    }
+  }
+
+  // set current plan selection
+  selectRenewPlan(currentUser.plan);
+}
+
+function selectRenewPlan(p){
+  renewPlan=p;
+  ['starter','professional','enterprise'].forEach(x=>{
+    const el=document.getElementById('rp-'+x);
+    if(el)el.classList.toggle('active',x===p);
+  });
+  updateRenewPaymentSummary();
+}
+
+async function saveProfile(){
+  try{
+    const data = await apiRequest('profile', {
+      method:'PUT',
+      body:{
+        shop:document.getElementById('profShop').value.trim(),
+        name:document.getElementById('profName').value.trim(),
+        email:document.getElementById('profEmail').value.trim(),
+        phone:document.getElementById('profPhone').value.trim(),
+        address:document.getElementById('profAddress').value.trim()
+      }
+    });
+    saveCurrentUser(data.user);
+    updateSidebar();
+    toast('Profile saved successfully ✅');
+  }catch(err){
+    toast(err.message,'error');
+  }
+}
+
+async function renewSubscription(){
+  const payment = getRenewPaymentPayload();
+  if(!validateSubscriptionPayment(payment)) return;
+  try{
+    const data = await apiRequest('profile/renew', {
+      method:'POST',
+      body:{plan:renewPlan,...payment}
+    });
+    saveCurrentUser(data.user);
+    updateSidebar();
+    renderProfile();
+    toast(`Subscription renewed! ${PLANS[renewPlan]?.name} Plan active for 30 days 🎉`);
+  }catch(err){
+    toast(err.message,'error');
+  }
+}
+
+async function changePassword(){
+  const np=document.getElementById('newPass').value;
+  const cp=document.getElementById('confPass').value;
+  if(!np){toast('Enter new password','error');return;}
+  if(np.length<6){toast('Password must be 6+ characters','error');return;}
+  if(np!==cp){toast('Passwords do not match','error');return;}
+  try{
+    await apiRequest('profile/change-password', {
+      method:'POST',
+      body:{newPassword:np}
+    });
+    document.getElementById('newPass').value='';
+    document.getElementById('confPass').value='';
+    toast('Password updated ✅');
+  }catch(err){
+    toast(err.message,'error');
+  }
+}
+
+// ============ INIT ============
+document.addEventListener('DOMContentLoaded',async ()=>{
+  try{ await apiRequest('setup/demo', {method:'POST', auth:false}); }catch(_err){}
+  await checkSession();
+  updateRegisterPaymentSummary();
+  updateRenewPaymentSummary();
+  selectRegisterPaymentMethod(registerPaymentMethod);
+  selectRenewPaymentMethod(renewPaymentMethod);
+
+  // Add demo hint to login
+  document.getElementById('loginOverlay').addEventListener('click',function(e){
+    if(e.target===this){closeAuth();}
+  });
+  document.getElementById('registerOverlay').addEventListener('click',function(e){
+    if(e.target===this){closeAuth();}
+  });
+});
+
+// Close modals on outside click
+document.getElementById('medModal').addEventListener('click',function(e){if(e.target===this)closeMedModal();});
+document.getElementById('receiptOverlay').addEventListener('click',function(e){if(e.target===this)closeReceipt();});
+document.getElementById('expiryAlertModal').addEventListener('click',function(e){if(e.target===this)closeExpiryAlertModal();});
+</script>
+</body>
+</html>
